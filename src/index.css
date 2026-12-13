@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 50% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 10%;
+
+    --primary: 212 88% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 212 88% 24%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 189 100% 37%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 212 88% 24%;
+
+    --radius: 1rem;
+
+    --navy: 212 88% 24%;
+    --navy-foreground: 0 0% 100%;
+    --teal: 189 100% 37%;
+    --teal-foreground: 0 0% 100%;
+    --gold: 40 90% 55%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --section-padding: 120px;
+    --card-radius: 16px;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 218 50% 7%;
+    --foreground: 210 40% 95%;
+
+    --card: 218 45% 10%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 218 45% 10%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 189 100% 37%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 218 40% 14%;
+    --secondary-foreground: 210 40% 95%;
+
+    --muted: 218 40% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 189 100% 37%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 218 32% 18%;
+    --input: 218 32% 18%;
+    --ring: 189 100% 37%;
+
+    --navy: 218 50% 7%;
+    --navy-foreground: 210 40% 95%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .section-padding {
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+  }
+
+  .glass-nav {
+    @apply backdrop-blur-xl border-b;
+    background: hsl(var(--background) / 0.7);
+    border-color: hsl(var(--border) / 0.5);
+  }
+
+  .dark .glass-nav {
+    background: hsl(var(--background) / 0.6);
+  }
+
+  .service-card {
+    @apply rounded-[var(--card-radius)] bg-card border transition-all duration-500;
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.05);
+  }
+  .service-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 60px hsl(var(--teal) / 0.15);
+  }
+
+  .floating-label-group {
+    @apply relative;
+  }
+  .floating-label-group input,
+  .floating-label-group select,
+  .floating-label-group textarea {
+    @apply w-full px-4 pt-5 pb-2 rounded-lg border bg-card text-foreground outline-none transition-all;
+    border-color: hsl(var(--border));
+  }
+  .floating-label-group input:focus,
+  .floating-label-group select:focus,
+  .floating-label-group textarea:focus {
+    border-color: hsl(var(--teal));
+    box-shadow: 0 0 0 3px hsl(var(--teal) / 0.15);
+  }
+  .floating-label-group label {
+    @apply absolute left-4 text-muted-foreground transition-all duration-200 pointer-events-none;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+  }
+  .floating-label-group input:focus ~ label,
+  .floating-label-group input:not(:placeholder-shown) ~ label,
+  .floating-label-group select:focus ~ label,
+  .floating-label-group select:not([value=""]) ~ label,
+  .floating-label-group textarea:focus ~ label,
+  .floating-label-group textarea:not(:placeholder-shown) ~ label,
+  .floating-label-group .has-value ~ label,
+  .floating-label-group .label-float {
+    top: 0.25rem;
+    transform: translateY(0);
+    font-size: 0.7rem;
+    color: hsl(var(--teal));
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Team Section Styles */
+  .team-item {
+    @apply bg-card text-center;
+    border: 8px solid hsl(var(--background));
+    border-radius: var(--card-radius);
+    box-shadow: 0 10px 30px hsla(var(--primary) / 0.08);
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .team-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 50px hsla(var(--teal) / 0.15);
+  }
+
+  .team-photo-wrapper {
+    @apply relative overflow-hidden;
+    aspect-ratio: 1 / 1.15;
+  }
+
+  .team-photo {
+    @apply w-full h-full object-cover object-top;
+    transition: transform 0.6s ease;
+  }
+  .team-item:hover .team-photo {
+    transform: scale(1.1);
+  }
+
+  .social-overlay {
+    @apply absolute inset-0 flex items-end justify-center pb-6;
+    background: linear-gradient(to top, hsla(var(--primary) / 0.85) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .team-item:hover .social-overlay {
+    opacity: 1;
+  }
+
+  .social-icons {
+    @apply flex gap-3;
+  }
+
+  .social-icon {
+    @apply flex items-center justify-center w-10 h-10 rounded-full;
+    background: hsl(var(--teal));
+    color: hsl(var(--teal-foreground));
+    transform: translateY(30px);
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+  .team-item:hover .social-icon {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .social-icon:hover {
+    background: hsl(var(--background));
+    color: hsl(var(--primary));
+    transform: scale(1.1) !important;
+  }
+
+  .team-info {
+    @apply py-4 px-3;
+  }
+
+  .team-name {
+    @apply font-display text-base font-bold;
+    color: hsl(var(--foreground));
+    margin-bottom: 0.15rem;
+  }
+
+  .team-role {
+    @apply text-xs font-medium;
+    color: hsl(var(--teal));
+  }
+
+  /* Featured service card */
+  .service-card-featured {
+    border: 2px solid hsl(var(--teal) / 0.3);
+  }
+  .service-card-featured:hover {
+    border-color: hsl(var(--teal));
+    box-shadow: 0 20px 60px hsl(var(--teal) / 0.25);
+  }
+
+  /* Subtle pulse for footer link */
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2s ease-in-out infinite;
+  }
+
+  /* ===== Premium motion & interaction utilities ===== */
+
+  /* Glassmorphism panel for forms */
+  .glass-panel {
+    background: hsl(var(--card) / 0.55);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(0 0% 100% / 0.18);
+    box-shadow:
+      0 20px 60px -20px hsl(var(--primary) / 0.25),
+      inset 0 1px 0 hsl(0 0% 100% / 0.25);
+  }
+  .dark .glass-panel {
+    background: hsl(var(--card) / 0.45);
+    border-color: hsl(0 0% 100% / 0.08);
+  }
+
+  /* Card hover lift with teal border transition */
+  .hover-lift {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+    border: 1px solid hsl(var(--border));
+  }
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    border-color: hsl(var(--teal));
+    box-shadow: 0 20px 50px -15px hsl(var(--teal) / 0.25);
+  }
+
+  /* Shine button: subtle scale + sweeping highlight */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.3s ease;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent 30%,
+      hsl(0 0% 100% / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+  .btn-shine:hover {
+    transform: scale(1.02);
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Animated underline (expand from center) */
+  .nav-underline {
+    position: relative;
+  }
+  .nav-underline::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: hsl(var(--teal));
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nav-underline:hover::after,
+  .nav-underline.is-active::after {
+    width: 100%;
+  }
+
+  /* SVG geometric pattern overlay (very low opacity) */
+  .pattern-grid {
+    position: relative;
+    isolation: isolate;
+  }
+  .pattern-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23093a72' stroke-width='1'><path d='M0 30h60M30 0v60'/><circle cx='30' cy='30' r='10'/></g></svg>");
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .dark .pattern-grid::before {
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%2300a3bc' stroke-width='1'><path d='M0 30h60M30 0v60'/><circle cx='30' cy='30' r='10'/></g></svg>");
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--teal)));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
