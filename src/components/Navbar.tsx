@@ -86,7 +86,7 @@ const Navbar = () => {
               rel="noopener noreferrer"
               className="btn-shine inline-flex items-center justify-center px-4 py-2 rounded-lg bg-teal text-teal-foreground font-semibold text-sm hover:shadow-[0_8px_25px_hsl(189,100%,37%,0.4)]"
             >
-              Employee Portal
+              Portal Login
             </a>
             <button
               onClick={() => setDark(!dark)}
@@ -137,7 +137,7 @@ const Navbar = () => {
                   onClick={() => setMobileOpen(false)}
                   className="btn-shine mt-1 inline-flex items-center justify-center py-2 px-3 rounded-lg bg-teal text-teal-foreground font-semibold text-sm"
                 >
-                  Employee Portal
+                  Portal Login
                 </a>
               </div>
             </motion.div>
